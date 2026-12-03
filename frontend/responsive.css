@@ -1,0 +1,794 @@
+
+/* =========================================================
+   POWERBILL INDIA
+   RESPONSIVE STYLESHEET
+   File: frontend/css/responsive.css
+
+   Supports:
+   Desktop | Laptop | Tablet | Mobile
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESPONSIVE SETTINGS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+    font: inherit;
+}
+
+.container {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+section,
+main,
+header,
+footer {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   2. LARGE DESKTOP
+   1400px AND ABOVE
+========================================================= */
+
+@media (min-width: 1400px) {
+
+    .container {
+        max-width: 1320px;
+    }
+
+    .hero h1 {
+        font-size: 3.8rem;
+    }
+
+    .hero {
+        padding-block: 90px;
+    }
+
+    .dashboard-grid,
+    .stats-grid {
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================================
+   3. LAPTOP
+   1025px - 1399px
+========================================================= */
+
+@media (max-width: 1399px) {
+
+    .container {
+        max-width: 1150px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .admin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   4. TABLETS AND SMALL LAPTOPS
+   768px - 1024px
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .container {
+        width: min(100% - 32px, 950px);
+    }
+
+    /* Navigation */
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    /* Layouts */
+
+    .grid-2,
+    .two-column-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3,
+    .dashboard-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Calculator */
+
+    .calculator-layout,
+    .calculator-container {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-card {
+        width: 100%;
+    }
+
+    /* Bill summary */
+
+    .bill-summary {
+        width: 100%;
+    }
+
+    /* Forms */
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Payment */
+
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Admin */
+
+    .admin-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .admin-main {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   5. TABLETS
+   600px - 767px
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    /* Navigation */
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar nav {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+        scrollbar-width: thin;
+    }
+
+    .navbar nav a {
+        white-space: nowrap;
+        font-size: 0.88rem;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    /* Main sections */
+
+    .section {
+        padding-block: 45px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    /* Cards */
+
+    .grid-2,
+    .grid-3,
+    .dashboard-grid,
+    .features-grid,
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .calculator-card,
+    .payment-card {
+        padding: 18px;
+    }
+
+    /* Forms */
+
+    .form-group {
+        width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+    }
+
+    /* Buttons */
+
+    .btn,
+    .primary-btn,
+    .secondary-btn {
+        max-width: 100%;
+    }
+
+    /* Tables */
+
+    .table-wrapper,
+    .admin-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    /* Bill result */
+
+    .bill-summary,
+    .result-card {
+        padding: 18px;
+    }
+
+    .bill-total,
+    .total-amount {
+        font-size: 1.7rem;
+    }
+
+    /* Payment */
+
+    .payment-page {
+        padding: 20px 0 45px;
+    }
+
+    .payment-hero {
+        padding: 25px 10px;
+    }
+
+    .payment-hero h1 {
+        font-size: 2rem;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    /* Admin dashboard */
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .admin-nav {
+        display: flex;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 7px;
+    }
+
+    .admin-nav button {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .admin-main {
+        padding: 18px 12px;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+    }
+
+    .admin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   6. MOBILE PHONES
+   481px - 599px
+========================================================= */
+
+@media (max-width: 599px) {
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 40px 12px;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero p {
+        font-size: 0.88rem;
+    }
+
+    /* Headings */
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    /* Navigation */
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    /* Forms */
+
+    .form-row,
+    .form-grid,
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    /* Calculator */
+
+    .calculator-card {
+        padding: 15px;
+    }
+
+    .calculator-header {
+        text-align: center;
+    }
+
+    .calculator-header h2 {
+        font-size: 1.35rem;
+    }
+
+    /* Results */
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-card {
+        padding: 15px;
+    }
+
+    .bill-row {
+        gap: 8px;
+        font-size: 0.85rem;
+    }
+
+    .bill-total h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Buttons */
+
+    .button-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .button-group button,
+    .payment-btn {
+        width: 100%;
+    }
+
+    /* Payment */
+
+    .payment-card {
+        padding: 16px;
+    }
+
+    .payment-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .bill-row strong {
+        max-width: 55%;
+    }
+
+    /* Admin */
+
+    .admin-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .admin-stat {
+        padding: 14px;
+    }
+
+    .admin-stat h3 {
+        font-size: 1.4rem;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+    }
+
+    .admin-search {
+        max-width: 100%;
+    }
+
+    .integration-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   7. SMALL MOBILE PHONES
+   320px - 480px
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 20px);
+    }
+
+    /* Global */
+
+    body {
+        font-size: 13px;
+    }
+
+    .section {
+        padding-block: 35px;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 35px 10px;
+    }
+
+    .hero h1 {
+        font-size: 1.65rem;
+    }
+
+    .hero p {
+        font-size: 0.82rem;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 0.8rem;
+    }
+
+    /* Cards */
+
+    .card,
+    .calculator-card,
+    .payment-card,
+    .admin-card {
+        padding: 14px;
+        border-radius: 11px;
+    }
+
+    /* Forms */
+
+    .form-group label,
+    .admin-form-group label {
+        font-size: 0.82rem;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 10px;
+        min-height: 43px;
+        font-size: 16px;
+    }
+
+    /* Buttons */
+
+    button,
+    .btn,
+    .primary-btn,
+    .secondary-btn {
+        min-height: 42px;
+    }
+
+    /* Bill summary */
+
+    .bill-total {
+        padding: 14px;
+    }
+
+    .bill-total h2 {
+        font-size: 1.55rem;
+    }
+
+    /* Admin */
+
+    .admin-main {
+        padding: 15px 10px;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-topbar h1 {
+        font-size: 1.4rem;
+    }
+
+    .admin-user {
+        width: 100%;
+    }
+
+    .admin-section-heading h2 {
+        font-size: 1.15rem;
+    }
+
+    .admin-stat h3 {
+        font-size: 1.5rem;
+    }
+
+    /* Footer */
+
+    .footer {
+        padding: 25px 12px;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   8. LANDSCAPE MOBILE
+========================================================= */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+    .hero {
+        padding-block: 25px;
+    }
+
+    .payment-hero {
+        padding-block: 20px;
+    }
+
+    .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   9. TOUCH DEVICE SUPPORT
+========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    .btn,
+    a,
+    select {
+        touch-action: manipulation;
+    }
+
+    button,
+    .btn {
+        min-height: 44px;
+    }
+
+    input,
+    select {
+        min-height: 46px;
+    }
+
+}
+
+
+/* =========================================================
+   10. ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+    outline: 2px solid #00d9ff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   11. PRINT RESPONSIVENESS
+========================================================= */
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    .navbar,
+    .admin-sidebar,
+    .admin-topbar,
+    .footer,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    .container,
+    .admin-main,
+    .payment-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .card,
+    .calculator-card,
+    .payment-card,
+    .admin-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        color: black !important;
+        border-color: #ddd !important;
+    }
+
+}
+
+
+/* =========================================================
+   END OF RESPONSIVE.CSS
+========================================================= */

@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>PowerBill India | Smart Electricity Platform</title>
+
+<style>
+:root {
+  --bg: #071426;
+  --panel: #10243b;
+  --panel2: #142d47;
+  --cyan: #27d9f2;
+  --gold: #ffc857;
+  --text: #eef7ff;
+  --muted: #9bb0c5;
+  --border: rgba(255,255,255,.1);
+  --green: #39d98a;
+  --red: #ff7373;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(39,217,242,.12), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(255,200,87,.08), transparent 35%);
+}
+
+.circuit {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .13;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, transparent 49%, #27d9f2 50%, transparent 51%),
+    linear-gradient(transparent 49%, #27d9f2 50%, transparent 51%);
+  background-size: 75px 75px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(7,20,38,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1250px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  background: rgba(39,217,242,.12);
+  font-size: 25px;
+  box-shadow: 0 0 20px rgba(39,217,242,.15);
+}
+
+.brand span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+  background: rgba(39,217,242,.08);
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+.hero {
+  padding: 55px 0 35px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.08;
+  margin: 16px 0;
+}
+
+.hero h1 span {
+  color: var(--cyan);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 590px;
+}
+
+.hero-art {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #102c47, #0a1b30);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art .bolt {
+  font-size: 100px;
+  color: var(--gold);
+  text-shadow: 0 0 35px rgba(255,200,87,.5);
+  animation: pulse 2s infinite;
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 1px;
+  background: var(--cyan);
+  opacity: .5;
+  transform: rotate(35deg);
+}
+
+.hero-art::after { transform: rotate(-35deg); }
+
+@keyframes pulse {
+  50% { transform: scale(1.1); filter: brightness(1.3); }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 12px 0 35px;
+}
+
+.stat, .panel {
+  background: rgba(16,36,59,.88);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.stat {
+  padding: 19px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.stat small { color: var(--muted); }
+
+.section-title {
+  font-size: 25px;
+  margin: 35px 0 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tab.active {
+  background: rgba(39,217,242,.12);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.panel {
+  padding: 25px;
+  margin-bottom: 24px;
+}
+
+.panel h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+label {
+  color: #c7d7e7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input, select {
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #091a2d;
+  color: var(--text);
+  padding: 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(39,217,242,.09);
+}
+
+input::placeholder { color: #75899e; }
+
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 14px 19px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: linear-gradient(100deg, #27d9f2, #55a9ff);
+  color: #061426;
+}
+
+.btn-secondary {
+  background: rgba(255,200,87,.12);
+  border: 1px solid rgba(255,200,87,.4);
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.result {
+  display: none;
+  margin-top: 22px;
+  border: 1px solid rgba(39,217,242,.25);
+  background: rgba(39,217,242,.055);
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.result.show { display: block; }
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.amount {
+  color: var(--gold);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.result-row strong { color: var(--text); }
+
+.notice {
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.hidden { display: none !important; }
+
+.badge {
+  display: inline-block;
+  background: rgba(57,217,138,.1);
+  color: var(--green);
+  border: 1px solid rgba(57,217,138,.3);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+footer {
+  margin-top: 50px;
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media(max-width: 750px) {
+  .hero { grid-template-columns: 1fr; padding-top: 35px; }
+  .hero-art { min-height: 150px; }
+  .hero-art .bolt { font-size: 70px; }
+  .stats { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .nav { align-items: flex-start; flex-direction: column; }
+  .panel { padding: 18px; }
+  .nav-links { width: 100%; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="circuit"></div>
+
+<header>
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-icon">ϟ</div>
+      Power<span>Bill</span> India
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#payment">Fetch & Pay</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">India's Smart Electricity Platform</div>
+    <h1>Understand Your Bill.<br><span>Control Your Energy.</span></h1>
+    <p>
+      Calculate your estimated electricity bill using meter readings,
+      explore your electricity provider and access the bill payment interface
+      from one platform.
+    </p>
+    <div class="actions">
+      <a href="#calculator"><button class="btn btn-primary">Calculate My Bill →</button></a>
+      <a href="#payment"><button class="btn btn-secondary">Fetch & Pay</button></a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="bolt">ϟ</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong>28 + 8</strong>
+    <small>States and Union Territories</small>
+  </div>
+  <div class="stat">
+    <strong>16+</strong>
+    <small>Consumer categories</small>
+  </div>
+  <div class="stat">
+    <strong>24/7</strong>
+    <small>Platform interface availability</small>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2 class="section-title">Electricity Bill Calculator</h2>
+
+  <div class="tabs">
+    <button class="tab active" id="calculatorTab" onclick="showTab('calculator')">
+      Bill Calculator
+    </button>
+    <button class="tab" id="paymentTab" onclick="showTab('payment')">
+      Fetch & Pay
+    </button>
+  </div>
+
+  <div id="calculatorSection" class="panel">
+    <h3>⚡ Connection Information</h3>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="state">Select State / UT</label>
+        <select id="state">
+          <option value="">Select your state</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="discom">Electricity Provider / DISCOM</label>
+        <select id="discom">
+          <option value="">Select provider</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="category">Consumer Category</label>
+        <select id="category">
+          <option value="">Select category</option>
+          <option>Domestic / Residential</option>
+          <option>Kutir Jyoti / Lifeline</option>
+          <option>Commercial / General Purpose</option>
+          <option>Small Industry</option>
+          <option>Medium Industry</option>
+          <option>Large Industry</option>
+          <option>Agriculture / Irrigation</option>
+          <option>Allied Agriculture</option>
+          <option>EV Charging</option>
+          <option>Public Lighting</option>
+          <option>Public Water Works</option>
+          <option>Institutional / Educational</option>
+          <option>Government</option>
+          <option>Temporary Supply</option>
+          <option>Other Special Category</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="supply">Supply Type</label>
+        <select id="supply">
+          <option value="LT">LT</option>
+          <option value="HT">HT</option>
+          <option value="EHT">EHT</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="phase">Phase</label>
+        <select id="phase">
+          <option>Single Phase</option>
+          <option>Three Phase</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="meterType">Meter Type</label>
+        <select id="meterType">
+          <option>Digital</option>
+          <option>Smart Meter</option>
+          <option>Prepaid</option>
+          <option>Conventional</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="load">Sanctioned Load (kW)</label>
+        <input type="number" id="load" min="0" step="0.1" placeholder="Example: 2">
+      </div>
+
+      <div class="field">
+        <label for="billingCycle">Billing Cycle</label>
+        <select id="billingCycle">
+          <option value="1">Monthly</option>
+          <option value="2">Bi-monthly</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Meter Reading Information</h3>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="previous">Previous Meter Reading (kWh)</label>
+        <input type="number" id="previous" min="0" step="0.01" placeholder="Example: 1200">
+      </div>
+
+      <div class="field">
+        <label for="current">Current Meter Reading (kWh)</label>
+        <input type="number" id="current" min="0" step="0.01" placeholder="Example: 1450">
+      </div>
+
+      <div class="field">
+        <label for="meterRent">Meter Rent (₹ / month)</label>
+        <input type="number" id="meterRent" value="20" min="0">
+      </div>
+
+      <div class="field">
+        <label for="extraCharge">Additional Charge (₹)</label>
+        <input type="number" id="extraCharge" value="100" min="0">
+      </div>
+
+      <div class="field">
+        <label for="customRate">Custom Fixed Charge (%)</label>
+        <input type="number" id="customRate" value="5" min="0" max="100" step="0.1">
+      </div>
+
+      <div class="field">
+        <label for="duty">Electricity Duty (%)</label>
+        <input type="number" id="duty" value="0" min="0" max="100" step="0.1">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="calculateBill()">
+        Calculate Electricity Bill
+      </button>
+      <button class="btn btn-secondary" onclick="resetCalculator()">
+        Reset
+      </button>
+    </div>
+
+    <div id="billResult" class="result" aria-live="polite">
+      <div class="result-top">
+        <div>
+          <div class="badge">Estimated Bill</div>
+          <p style="margin-top:12px;color:var(--muted)">Total payable estimate</p>
+          <div class="amount" id="totalAmount">₹0.00</div>
+        </div>
+        <div>
+          <p style="color:var(--muted)">Energy consumed</p>
+          <strong id="unitsConsumed">0 units</strong>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <span>Energy Charges</span><strong id="energyCharge">₹0</strong>
+      </div>
+      <div class="result-row">
+        <span>Custom Fixed Charge</span><strong id="fixedCharge">₹0</strong>
+      </div>
+      <div class="result-row">
+        <span>Meter Rent</span><strong id="rentCharge">₹0</strong>
+      </div>
+      <div class="result-row">
+        <span>Additional Charge</span><strong id="additionalCharge">₹0</strong>
+      </div>
+      <div class="result-row">
+        <span>Electricity Duty</span><strong id="dutyCharge">₹0</strong>
+      </div>
+      <div class="result-row">
+        <span>Total Estimated Bill</span><strong id="finalAmount">₹0</strong>
+      </div>
+
+      <p class="notice">
+        This is an illustrative estimate, not an official electricity bill.
+        Verify the applicable tariff, subsidy, duty and other charges with
+        your DISCOM before making a payment.
+      </p>
+    </div>
+  </div>
+
+  <div id="paymentSection" class="panel hidden">
+    <h3>⚡ Fetch & Pay Electricity Bill</h3>
+
+    <div class="field" style="margin-bottom:18px">
+      <label for="payState">Select State / UT</label>
+      <select id="payState">
+        <option value="">Select your state</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-bottom:18px">
+      <label for="payDiscom">Select Electricity Provider</label>
+      <select id="payDiscom">
+        <option value="">Select provider</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-bottom:18px">
+      <label for="consumerNumber">Consumer Number / Account ID</label>
+      <input id="consumerNumber" placeholder="Enter your consumer number">
+    </div>
+
+    <div class="field">
+      <label for="mobile">Registered Mobile Number</label>
+      <input id="mobile" type="tel" maxlength="10" placeholder="10-digit mobile number">
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="fetchBill()">
+        Fetch Current Bill
+      </button>
+    </div>
+
+    <div id="fetchResult" class="result" aria-live="polite"></div>
+
+    <p class="notice">
+      Live bill fetching and payment are not enabled in this frontend.
+      An authorised BBPS integration and secure backend payment integration
+      are required.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>PowerBill India</strong><br>
+    Smart Electricity Bill Calculator & Payment Platform<br>
+    © 2026 PowerBill India. All rights reserved.<br>
+    Estimates are informational and do not replace official DISCOM bills.
+  </div>
+</footer>
+
+<script>
+const states = [
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+  "Andaman and Nicobar Islands",
+  "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi",
+  "Jammu and Kashmir",
+  "Ladakh",
+  "Lakshadweep",
+  "Puducherry"
+];
+
+// Example provider directory.
+// Add verified DISCOM records through the backend database.
+const providers = {
+  "Odisha": [
+    "TPCODL",
+    "TPNODL",
+    "TPWODL",
+    "TPSODL",
+    "CESU (legacy reference)"
+  ],
+  "Delhi": [
+    "BSES Rajdhani Power Limited",
+    "BSES Yamuna Power Limited",
+    "Tata Power Delhi Distribution Limited",
+    "New Delhi Municipal Council"
+  ],
+  "Maharashtra": [
+    "MSEDCL",
+    "Adani Electricity Mumbai",
+    "Tata Power Mumbai",
+    "BEST Undertaking"
+  ],
+  "Karnataka": [
+    "BESCOM",
+    "MESCOM",
+    "HESCOM",
+    "GESCOM",
+    "CESC Mysuru"
+  ],
+  "West Bengal": [
+    "WBSEDCL",
+    "CESC Limited"
+  ],
+  "Gujarat": [
+    "UGVCL",
+    "DGVCL",
+    "MGVCL",
+    "PGVCL",
+    "Torrent Power"
+  ],
+  "Tamil Nadu": [
+    "TNPDCL"
+  ],
+  "Telangana": [
+    "TGSPDCL",
+    "TGNPDCL"
+  ],
+  "Andhra Pradesh": [
+    "APSPDCL",
+    "APEPDCL",
+    "APCPDCL"
+  ],
+  "Uttar Pradesh": [
+    "PVVNL",
+    "MVVNL",
+    "DVVNL",
+    "PuVVNL",
+    "KESCO"
+  ],
+  "Bihar": [
+    "NBPDCL",
+    "SBPDCL"
+  ],
+  "Rajasthan": [
+    "JVVNL",
+    "AVVNL",
+    "JDVVNL"
+  ],
+  "Kerala": [
+    "KSEB"
+  ],
+  "Punjab": [
+    "PSPCL"
+  ],
+  "Haryana": [
+    "DHBVN",
+    "UHBVN"
+  ],
+  "Madhya Pradesh": [
+    "MPMKVVCL",
+    "MPPKVVCL",
+    "MPPoKVVCL"
+  ],
+  "Assam": [
+    "APDCL"
+  ],
+  "Jharkhand": [
+    "JBVNL"
+  ],
+  "Chhattisgarh": [
+    "CSPDCL"
+  ],
+  "Goa": [
+    "Goa Electricity Department"
+  ],
+  "Himachal Pradesh": [
+    "HPSEBL"
+  ],
+  "Uttarakhand": [
+    "UPCL"
+  ],
+  "Sikkim": [
+    "Sikkim Power Department"
+  ],
+  "Tripura": [
+    "TSECL"
+  ],
+  "Meghalaya": [
+    "MePDCL"
+  ],
+  "Manipur": [
+    "MSPDCL"
+  ],
+  "Mizoram": [
+    "Power and Electricity Department"
+  ],
+  "Nagaland": [
+    "Department of Power Nagaland"
+  ],
+  "Arunachal Pradesh": [
+    "Department of Power Arunachal Pradesh"
+  ],
+  "Jammu and Kashmir": [
+    "JPDCL",
+    "KPDCL"
+  ],
+  "Puducherry": [
+    "Electricity Department Puducherry"
+  ],
+  "Chandigarh": [
+    "Chandigarh Electricity Department"
+  ],
+  "Dadra and Nagar Haveli and Daman and Diu": [
+    "DNHDD Power Distribution"
+  ],
+  "Andaman and Nicobar Islands": [
+    "Electricity Department Andaman and Nicobar"
+  ],
+  "Ladakh": [
+    "Power Development Department Ladakh"
+  ],
+  "Lakshadweep": [
+    "Electricity Department Lakshadweep"
+  ]
+};
+
+function populateStates() {
+  ["state", "payState"].forEach(id => {
+    const select = document.getElementById(id);
+
+    states.forEach(state => {
+      const option = document.createElement("option");
+      option.value = state;
+      option.textContent = state;
+      select.appendChild(option);
+    });
+  });
+}
+
+function updateProviders(stateId, providerId) {
+  const state = document.getElementById(stateId).value;
+  const select = document.getElementById(providerId);
+
+  select.innerHTML = '<option value="">Select provider</option>';
+
+  if (!state) return;
+
+  const list = providers[state] || [];
+
+  if (list.length === 0) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Provider directory not configured";
+    option.disabled = true;
+    select.appendChild(option);
+    return;
+  }
+
+  list.forEach(provider => {
+    const option = document.createElement("option");
+    option.value = provider;
+    option.textContent = provider;
+    select.appendChild(option);
+  });
+}
+
+document.getElementById("state").addEventListener("change", () => {
+  updateProviders("state", "discom");
+});
+
+document.getElementById("payState").addEventListener("change", () => {
+  updateProviders("payState", "payDiscom");
+});
+
+function showTab(tab) {
+  const calculator = tab === "calculator";
+
+  document.getElementById("calculatorSection").classList.toggle("hidden", !calculator);
+  document.getElementById("paymentSection").classList.toggle("hidden", calculator);
+
+  document.getElementById("calculatorTab").classList.toggle("active", calculator);
+  document.getElementById("paymentTab").classList.toggle("active", !calculator);
+
+  document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+}
+
+// Illustrative calculation only.
+// Replace with official, effective-date tariff records in production.
+function calculateIllustrativeOdishaDomestic(units) {
+  let charge = 0;
+  let remaining = units;
+
+  const slabs = [
+    { limit: 50, rate: 2.90 },
+    { limit: 150, rate: 4.70 },
+    { limit: 200, rate: 5.70 },
+    { limit: Infinity, rate: 6.10 }
+  ];
+
+  for (const slab of slabs) {
+    if (remaining <= 0) break;
+
+    const consumed = Math.min(remaining, slab.limit);
+    charge += consumed * slab.rate;
+    remaining -= consumed;
+  }
+
+  return charge;
+}
+
+function calculateBill() {
+  const previous = Number(document.getElementById("previous").value);
+  const current = Number(document.getElementById("current").value);
+  const state = document.getElementById("state").value;
+  const discom = document.getElementById("discom").value;
+  const category = document.getElementById("category").value;
+  const supply = document.getElementById("supply").value;
+
+  if (!state || !discom || !category) {
+    alert("Please select your state, electricity provider and consumer category.");
+    return;
+  }
+
+  if (
+    document.getElementById("previous").value === "" ||
+    document.getElementById("current").value === "" ||
+    !Number.isFinite(previous) ||
+    !Number.isFinite(current) ||
+    previous < 0 ||
+    current < previous
+  ) {
+    alert("Enter valid meter readings. Current reading must be at least the previous reading.");
+    return;
+  }
+
+  const cycle = Number(document.getElementById("billingCycle").value);
+  const units = current - previous;
+
+  const rent = Number(document.getElementById("meterRent").value);
+  const extra = Number(document.getElementById("extraCharge").value);
+  const customRate = Number(document.getElementById("customRate").value);
+  const dutyRate = Number(document.getElementById("duty").value);
+
+  if ([rent, extra, customRate, dutyRate].some(v => !Number.isFinite(v) || v < 0)) {
+    alert("Please enter valid non-negative charge values.");
+    return;
+  }
+
+  if (customRate > 100 || dutyRate > 100) {
+    alert("Percentage charges cannot exceed 100%.");
+    return;
+  }
+
+  let energy = 0;
+  let verified = false;
+
+  // Illustrative seed data only: not verified official tariff.
+  if (
+    state === "Odisha" &&
+    discom === "TPCODL" &&
+    category === "Domestic / Residential" &&
+    supply === "LT" &&
+    cycle === 1
+  ) {
+    energy = calculateIllustrativeOdishaDomestic(units);
+    verified = false;
+  } else {
+    document.getElementById("billResult").classList.add("show");
+    document.getElementById("billResult").innerHTML = `
+      <h3>Tariff data unavailable</h3>
+      <p style="color:var(--muted);line-height:1.7">
+        A verified tariff calculation is not yet configured for this
+        state, provider, category and connection type.
+        No tariff rate has been invented.
+      </p>
+    `;
+    return;
+  }
+
+  const fixed = energy * customRate / 100;
+  const duty = (energy + fixed) * dutyRate / 100;
+  const total = energy + fixed + rent * cycle + extra + duty;
+
+  const money = amount =>
+    "₹" + amount.toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+  document.getElementById("totalAmount").textContent = money(total);
+  document.getElementById("unitsConsumed").textContent = units + " units";
+  document.getElementById("energyCharge").textContent = money(energy);
+  document.getElementById("fixedCharge").textContent = money(fixed);
+  document.getElementById("rentCharge").textContent = money(rent * cycle);
+  document.getElementById("additionalCharge").textContent = money(extra);
+  document.getElementById("dutyCharge").textContent = money(duty);
+  document.getElementById("finalAmount").textContent = money(total);
+
+  document.getElementById("billResult").classList.add("show");
+  document.getElementById("billResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetCalculator() {
+  document.querySelectorAll("#calculatorSection input").forEach(input => {
+    if (input.id === "meterRent") input.value = 20;
+    else if (input.id === "extraCharge") input.value = 100;
+    else if (input.id === "customRate") input.value = 5;
+    else if (input.id === "duty") input.value = 0;
+    else input.value = "";
+  });
+
+  document.getElementById("billResult").classList.remove("show");
+  document.getElementById("billResult").innerHTML = "";
+}
+
+function fetchBill() {
+  const state = document.getElementById("payState").value;
+  const provider = document.getElementById("payDiscom").value;
+  const consumer = document.getElementById("consumerNumber").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+
+  if (!state || !provider || !consumer || !/^[6-9]\d{9}$/.test(mobile)) {
+    alert("Enter your state, provider, consumer number and valid 10-digit mobile number.");
+    return;
+  }
+
+  const result = document.getElementById("fetchResult");
+  result.classList.add("show");
+
+  result.innerHTML = `
+    <h3>Backend integration required</h3>
+    <p style="color:var(--muted);line-height:1.8;margin-top:12px">
+      Your request is ready for integration, but this frontend does not
+      connect to a live electricity bill provider.
+    </p>
+    <div class="result-row"><span>State</span><strong>${escapeHTML(state)}</strong></div>
+    <div class="result-row"><span>Provider</span><strong>${escapeHTML(provider)}</strong></div>
+    <div class="result-row"><span>Consumer ID</span><strong>${escapeHTML(consumer)}</strong></div>
+    <p class="notice">
+      Connect an authorised BBPS bill-fetch API through the backend
+      before enabling actual bill retrieval and payment.
+    </p>
+  `;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+populateStates();
+</script>
+</body>
+</html>

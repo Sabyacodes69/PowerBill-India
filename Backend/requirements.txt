@@ -1,0 +1,43 @@
+
+# ============================================
+# POWERBILL INDIA - BACKEND REQUIREMENTS
+# ============================================
+
+# 1. FastAPI Framework
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+
+# 2. Database and ORM
+sqlalchemy>=2.0,<3.0
+psycopg[binary]>=3.2,<4.0
+alembic>=1.14,<2.0
+
+# 3. Data Validation
+pydantic[email]>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+email-validator>=2.2,<3.0
+
+# 4. Environment Configuration
+python-dotenv>=1.0,<2.0
+
+# 5. Payment Gateway
+razorpay>=1.4,<2.0
+
+# 6. Authentication and Security
+pwdlib[argon2]>=0.2,<1.0
+PyJWT>=2.10,<3.0
+python-multipart>=0.0.20,<1.0
+
+# 7. HTTP Client for BBPS Provider APIs
+httpx>=0.28,<1.0
+
+# 8. Testing
+pytest>=8.3,<9.0
+pytest-asyncio>=0.25,<2.0
+
+# 9. Production Server
+gunicorn>=23.0,<24.0
+
+# ============================================
+# END OF REQUIREMENTS
+# ============================================

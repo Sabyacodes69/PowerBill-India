@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fetch & Pay Electricity Bill | PowerBill India</title>
+
+    <meta name="description"
+          content="Fetch and pay your electricity bill through PowerBill India.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .payment-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 40px 20px 70px;
+        }
+
+        .payment-hero {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .payment-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 12px;
+        }
+
+        .payment-hero p {
+            color: var(--text-muted, #a5b4c8);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .payment-card {
+            background: rgba(17, 30, 52, 0.94);
+            border: 1px solid rgba(0, 220, 255, 0.18);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .payment-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+        }
+
+        .payment-form {
+            display: grid;
+            gap: 17px;
+        }
+
+        .payment-form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .payment-form input,
+        .payment-form select {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid #354761;
+            background: #0b1729;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .payment-form input:focus,
+        .payment-form select:focus {
+            border-color: #00d9ff;
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        .payment-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #00c8ff, #007bff);
+            color: #061426;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .payment-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .payment-status {
+            padding: 13px;
+            border-radius: 9px;
+            background: rgba(0, 217, 255, 0.08);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            color: #b8edff;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .bill-placeholder {
+            text-align: center;
+            padding: 35px 15px;
+            color: #9eafc6;
+        }
+
+        .bill-placeholder .bill-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .bill-details {
+            display: none;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .bill-row span:first-child {
+            color: #a5b4c8;
+        }
+
+        .bill-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .bill-total {
+            margin-top: 18px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(0, 217, 255, 0.08);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .bill-total small {
+            color: #a5b4c8;
+        }
+
+        .bill-total h2 {
+            font-size: 2rem;
+            color: #00e0ff;
+            margin: 8px 0 0;
+        }
+
+        .secure-note {
+            font-size: 0.82rem;
+            color: #91a5bd;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .receipt-panel {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid rgba(0, 220, 150, 0.3);
+            border-radius: 14px;
+            background: rgba(0, 220, 150, 0.07);
+        }
+
+        .receipt-panel h3 {
+            color: #00e0a0;
+            margin-bottom: 15px;
+        }
+
+        .receipt-panel button {
+            margin-top: 15px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 18px 12px;
+            background: rgba(17, 30, 52, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 220, 255, 0.12);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #00c8ff;
+            color: #061426;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #a5b4c8;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .demo-warning {
+            margin-top: 18px;
+            padding: 14px;
+            background: rgba(255, 180, 50, 0.08);
+            border: 1px solid rgba(255, 180, 50, 0.25);
+            border-radius: 9px;
+            color: #ffd48a;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-page {
+                padding: 20px 14px 45px;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #receiptPanel,
+            #receiptPanel * {
+                visibility: visible;
+            }
+
+            #receiptPanel {
+                display: block !important;
+                position: absolute;
+                inset: 0;
+                background: white;
+                color: black;
+                width: 100%;
+            }
+
+            #receiptPanel button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <span>⚡</span> PowerBill India
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="calculator.html">Bill Calculator</a>
+            <a href="fetch-pay.html" class="active">Fetch & Pay</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="payment-page">
+
+    <!-- HERO -->
+    <section class="payment-hero">
+        <h1>Fetch & Pay Your <span>Electricity Bill</span></h1>
+
+        <p>
+            Select your electricity provider, enter your consumer account
+            details and retrieve your current outstanding bill.
+        </p>
+    </section>
+
+
+    <!-- PROCESS STEPS -->
+    <section class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Enter Details</h3>
+            <p>Select your state and electricity provider.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Fetch Bill</h3>
+            <p>Retrieve your current bill through an authorised bill-fetch service.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Make Payment</h3>
+            <p>Pay securely and receive a payment confirmation.</p>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN LAYOUT -->
+    <section class="payment-layout">
+
+        <!-- CONSUMER FORM -->
+        <div class="payment-card">
+
+            <h2>⚡ Consumer Information</h2>
+
+            <form id="fetchBillForm" class="payment-form">
+
+                <div>
+                    <label for="paymentState">State / Union Territory</label>
+
+                    <select id="paymentState" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label for="paymentDiscom">Electricity Provider / DISCOM</label>
+
+                    <select id="paymentDiscom" required disabled>
+                        <option value="">Select Provider</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label for="consumerNumber">Consumer Number / Account ID</label>
+
+                    <input
+                        type="text"
+                        id="consumerNumber"
+                        placeholder="Enter your consumer number"
+                        maxlength="40"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label for="consumerMobile">Registered Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="consumerMobile"
+                        placeholder="Enter 10-digit mobile number"
+                        inputmode="numeric"
+                        maxlength="10"
+                        pattern="[6-9][0-9]{9}"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label for="consumerEmail">Email Address (Optional)</label>
+
+                    <input
+                        type="email"
+                        id="consumerEmail"
+                        placeholder="Enter email address"
+                        autocomplete="email"
+                    >
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="payment-btn"
+                    id="fetchBillButton"
+                >
+                    Fetch Current Electricity Bill
+                </button>
+
+            </form>
+
+
+            <div id="fetchStatus" class="payment-status" hidden>
+                Enter your details to continue.
+            </div>
+
+
+            <div class="demo-warning">
+                <strong>Integration notice:</strong>
+                This frontend is a UI prototype. Real bill fetching requires
+                an authorised BBPS bill-fetch API and a connected backend.
+                No real bill is retrieved by this page alone.
+            </div>
+
+        </div>
+
+
+        <!-- BILL DETAILS -->
+        <div class="payment-card">
+
+            <h2>📄 Current Bill Details</h2>
+
+            <div id="billPlaceholder" class="bill-placeholder">
+                <div class="bill-icon">⚡</div>
+
+                <h3>Waiting for Bill Details</h3>
+
+                <p>
+                    Your current outstanding bill will appear here
+                    after a successful authorised bill fetch.
+                </p>
+            </div>
+
+
+            <div id="billDetails" class="bill-details">
+
+                <div class="bill-row">
+                    <span>Consumer Name</span>
+                    <strong id="billConsumerName">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Consumer Number</span>
+                    <strong id="billConsumerNumber">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Electricity Provider</span>
+                    <strong id="billProvider">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Billing Period</span>
+                    <strong id="billPeriod">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Bill Date</span>
+                    <strong id="billDate">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Due Date</span>
+                    <strong id="billDueDate">—</strong>
+                </div>
+
+                <div class="bill-row">
+                    <span>Bill Status</span>
+                    <strong id="billStatus">—</strong>
+                </div>
+
+                <div class="bill-total">
+                    <small>Current Outstanding Amount</small>
+                    <h2 id="billAmount">₹0.00</h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="payment-btn"
+                    id="payBillButton"
+                    disabled
+                >
+                    Pay Electricity Bill
+                </button>
+
+                <p class="secure-note">
+                    Payment will be enabled only after the backend verifies
+                    the fetched bill and creates a payment order.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAYMENT RECEIPT -->
+    <section class="receipt-panel" id="receiptPanel">
+
+        <h3>✓ Payment Receipt</h3>
+
+        <div class="bill-row">
+            <span>Receipt Number</span>
+            <strong id="receiptNumber">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Transaction ID</span>
+            <strong id="receiptTransaction">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Consumer Number</span>
+            <strong id="receiptConsumer">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Amount Paid</span>
+            <strong id="receiptAmount">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Payment Status</span>
+            <strong id="receiptStatus">—</strong>
+        </div>
+
+        <p class="secure-note">
+            A receipt should be generated only after the backend confirms
+            payment success and the biller's payment status.
+        </p>
+
+        <button
+            type="button"
+            class="payment-btn"
+            onclick="window.print()"
+        >
+            Print Receipt
+        </button>
+
+    </section>
+
+
+    <!-- SECURITY -->
+    <section class="payment-card" style="margin-top:25px;">
+
+        <h2>🔐 Secure Payment Information</h2>
+
+        <p class="secure-note">
+            PowerBill India is designed to use authorised payment and
+            bill-fetch services. Consumer information must be transmitted
+            securely over HTTPS and processed only through authorised APIs.
+            Never enter your UPI PIN, card PIN, banking password or OTP
+            into this website.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="container">
+        <p>
+            © <span id="currentYear"></span> PowerBill India.
+            All Rights Reserved.
+        </p>
+
+        <p class="secure-note">
+            Bill availability and payment depend on authorised service
+            provider integrations.
+        </p>
+    </div>
+</footer>
+
+
+<script src="js/fetch-pay.js"></script>
+
+</body>
+</html>

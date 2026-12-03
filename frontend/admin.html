@@ -1,0 +1,1269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | PowerBill India</title>
+
+    <meta name="description"
+          content="PowerBill India administration dashboard for managing electricity tariffs, DISCOMs and platform settings.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --admin-bg: #081323;
+            --admin-card: #111f34;
+            --admin-border: rgba(0, 217, 255, .17);
+            --admin-cyan: #00d9ff;
+            --admin-text: #edf5ff;
+            --admin-muted: #9aacc4;
+            --admin-green: #00d69a;
+            --admin-orange: #ffb84d;
+            --admin-red: #ff6578;
+        }
+
+        body {
+            background: var(--admin-bg);
+            color: var(--admin-text);
+        }
+
+        .admin-layout {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+        }
+
+        .admin-sidebar {
+            background: #0c192b;
+            border-right: 1px solid var(--admin-border);
+            padding: 24px 16px;
+        }
+
+        .admin-brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            padding: 0 10px;
+        }
+
+        .admin-brand span {
+            color: var(--admin-cyan);
+            font-size: 1.5rem;
+        }
+
+        .sidebar-label {
+            color: #71849e;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-size: .7rem;
+            font-weight: 800;
+            padding: 10px;
+            margin-top: 18px;
+        }
+
+        .admin-nav {
+            display: grid;
+            gap: 6px;
+        }
+
+        .admin-nav button {
+            width: 100%;
+            background: transparent;
+            color: var(--admin-muted);
+            border: 0;
+            padding: 12px;
+            border-radius: 9px;
+            text-align: left;
+            cursor: pointer;
+            font-size: .9rem;
+            transition: .2s;
+        }
+
+        .admin-nav button:hover,
+        .admin-nav button.active {
+            background: rgba(0, 217, 255, .1);
+            color: var(--admin-cyan);
+        }
+
+        .admin-main {
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .admin-topbar h1 {
+            font-size: 1.7rem;
+            margin-bottom: 5px;
+        }
+
+        .admin-topbar p {
+            color: var(--admin-muted);
+            font-size: .85rem;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 217, 255, .13);
+            color: var(--admin-cyan);
+            font-weight: 800;
+        }
+
+        .admin-user small {
+            display: block;
+            color: var(--admin-muted);
+            margin-top: 3px;
+        }
+
+        .admin-section {
+            display: none;
+            animation: fadeIn .25s ease;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .admin-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-section-heading h2 {
+            font-size: 1.3rem;
+        }
+
+        .admin-section-heading p {
+            color: var(--admin-muted);
+            font-size: .85rem;
+            margin-top: 5px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .admin-stat {
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .admin-stat small {
+            color: var(--admin-muted);
+            font-size: .8rem;
+        }
+
+        .admin-stat h3 {
+            font-size: 1.8rem;
+            margin: 10px 0 5px;
+        }
+
+        .admin-stat p {
+            font-size: .75rem;
+            color: var(--admin-green);
+        }
+
+        .admin-card {
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
+        .admin-card h3 {
+            margin-bottom: 17px;
+            font-size: 1.05rem;
+        }
+
+        .admin-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            font-size: .84rem;
+        }
+
+        .admin-table th {
+            color: var(--admin-muted);
+            font-size: .75rem;
+            text-transform: uppercase;
+        }
+
+        .admin-table td {
+            color: #dce8f8;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: .72rem;
+            font-weight: 700;
+        }
+
+        .badge-active {
+            background: rgba(0, 214, 154, .12);
+            color: var(--admin-green);
+        }
+
+        .badge-pending {
+            background: rgba(255, 184, 77, .12);
+            color: var(--admin-orange);
+        }
+
+        .badge-inactive {
+            background: rgba(255, 101, 120, .12);
+            color: var(--admin-red);
+        }
+
+        .admin-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            background: var(--admin-cyan);
+            color: #071426;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: .82rem;
+        }
+
+        .admin-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .admin-btn.secondary {
+            background: #253852;
+            color: #e5f1ff;
+        }
+
+        .admin-btn.danger {
+            background: rgba(255, 101, 120, .15);
+            color: #ff8292;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .admin-form-group label {
+            display: block;
+            font-size: .82rem;
+            margin-bottom: 7px;
+            color: #c7d7e9;
+        }
+
+        .admin-form-group input,
+        .admin-form-group select,
+        .admin-form-group textarea {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #344862;
+            background: #0b1729;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .admin-form-group input:focus,
+        .admin-form-group select:focus,
+        .admin-form-group textarea:focus {
+            border-color: var(--admin-cyan);
+        }
+
+        .admin-form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .admin-notice {
+            background: rgba(255, 184, 77, .08);
+            border: 1px solid rgba(255, 184, 77, .22);
+            padding: 14px;
+            border-radius: 9px;
+            color: #ffd18a;
+            font-size: .83rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .integration-card {
+            background: #0c1a2d;
+            border: 1px solid var(--admin-border);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .integration-card h4 {
+            margin-bottom: 9px;
+        }
+
+        .integration-card p {
+            color: var(--admin-muted);
+            font-size: .82rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .admin-message {
+            display: none;
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(0, 214, 154, .1);
+            color: var(--admin-green);
+            font-size: .85rem;
+        }
+
+        .admin-message.error {
+            background: rgba(255, 101, 120, .1);
+            color: var(--admin-red);
+        }
+
+        .admin-search {
+            width: 100%;
+            max-width: 280px;
+            min-height: 40px;
+            padding: 10px;
+            background: #0b1729;
+            border: 1px solid #344862;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .admin-footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid var(--admin-border);
+            color: var(--admin-muted);
+            font-size: .8rem;
+        }
+
+        @media(max-width: 1100px) {
+            .admin-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 760px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                border-right: 0;
+                border-bottom: 1px solid var(--admin-border);
+                padding: 15px;
+            }
+
+            .admin-brand {
+                margin-bottom: 12px;
+            }
+
+            .admin-nav {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+
+            .admin-nav button {
+                min-width: max-content;
+                width: auto;
+            }
+
+            .admin-main {
+                padding: 18px 13px;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-form-grid,
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <span>⚡</span>
+            PowerBill Admin
+        </div>
+
+        <div class="sidebar-label">Main Menu</div>
+
+        <nav class="admin-nav">
+
+            <button class="active" data-section="dashboard">
+                ◈ Dashboard
+            </button>
+
+            <button data-section="states">
+                ◉ States & DISCOMs
+            </button>
+
+            <button data-section="tariffs">
+                ⚡ Tariff Management
+            </button>
+
+            <button data-section="categories">
+                ▣ Consumer Categories
+            </button>
+
+            <button data-section="integrations">
+                ⇄ API Integrations
+            </button>
+
+            <button data-section="payments">
+                ₹ Payment Settings
+            </button>
+
+            <button data-section="system">
+                ⚙ System Settings
+            </button>
+
+        </nav>
+
+        <div class="sidebar-label">Navigation</div>
+
+        <nav class="admin-nav">
+            <button type="button" onclick="window.location.href='index.html'">
+                ← View Website
+            </button>
+
+            <button type="button" id="adminLogoutButton">
+                ⇥ Logout
+            </button>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p>PowerBill India platform administration</p>
+            </div>
+
+            <div class="admin-user">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong id="adminDisplayName">Administrator</strong>
+                    <small id="adminRole">Super Admin</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div id="adminMessage" class="admin-message" role="status" aria-live="polite"></div>
+
+
+        <!-- =========================================
+             DASHBOARD
+        ========================================== -->
+        <section class="admin-section active" id="dashboard">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>Monitor your electricity services platform.</p>
+                </div>
+
+                <button class="admin-btn secondary" id="refreshDashboard">
+                    Refresh
+                </button>
+            </div>
+
+
+            <div class="admin-grid">
+
+                <div class="admin-stat">
+                    <small>States & UTs</small>
+                    <h3 id="statRegions">36</h3>
+                    <p>Coverage configured</p>
+                </div>
+
+                <div class="admin-stat">
+                    <small>DISCOM Providers</small>
+                    <h3 id="statDiscoms">0</h3>
+                    <p>Local demo records</p>
+                </div>
+
+                <div class="admin-stat">
+                    <small>Tariff Records</small>
+                    <h3 id="statTariffs">0</h3>
+                    <p>Configured records</p>
+                </div>
+
+                <div class="admin-stat">
+                    <small>API Integrations</small>
+                    <h3>0</h3>
+                    <p>Awaiting configuration</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <h3>Platform Configuration Status</h3>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Electricity Calculator</td>
+                                <td><span class="admin-badge badge-active">UI Available</span></td>
+                                <td>Calculation frontend</td>
+                            </tr>
+
+                            <tr>
+                                <td>Tariff Database</td>
+                                <td><span class="admin-badge badge-pending">Demo Data</span></td>
+                                <td>Needs official tariff verification</td>
+                            </tr>
+
+                            <tr>
+                                <td>BBPS Bill Fetch</td>
+                                <td><span class="admin-badge badge-inactive">Not Connected</span></td>
+                                <td>Requires authorised integration</td>
+                            </tr>
+
+                            <tr>
+                                <td>Razorpay Payments</td>
+                                <td><span class="admin-badge badge-inactive">Not Connected</span></td>
+                                <td>Requires backend credentials</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-notice">
+                <strong>Important:</strong>
+                Dashboard statistics currently represent local demo
+                configuration only. Production statistics must come from
+                authenticated backend APIs.
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             STATES & DISCOMS
+        ========================================== -->
+        <section class="admin-section" id="states">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>States & DISCOM Management</h2>
+                    <p>Configure states, union territories and providers.</p>
+                </div>
+
+                <button class="admin-btn" id="addDiscomButton">
+                    + Add DISCOM
+                </button>
+            </div>
+
+
+            <div class="admin-card">
+
+                <div class="admin-notice">
+                    Multiple DISCOMs may operate within one state.
+                    Configure each provider independently.
+                </div>
+
+                <input
+                    type="search"
+                    class="admin-search"
+                    id="discomSearch"
+                    placeholder="Search states or DISCOMs..."
+                >
+
+                <div class="admin-table-wrapper" style="margin-top:18px;">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>DISCOM</th>
+                                <th>Service Type</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="discomTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card" id="discomFormCard" hidden>
+
+                <h3>Add Electricity Provider</h3>
+
+                <form id="discomForm" class="admin-form-grid">
+
+                    <div class="admin-form-group">
+                        <label for="newDiscomState">State / UT</label>
+                        <select id="newDiscomState" required></select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="newDiscomName">DISCOM Name</label>
+                        <input id="newDiscomName" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="newDiscomType">Service Type</label>
+                        <select id="newDiscomType" required>
+                            <option value="Electricity Distribution">Electricity Distribution</option>
+                            <option value="Urban Distribution">Urban Distribution</option>
+                            <option value="Rural Distribution">Rural Distribution</option>
+                            <option value="Private Distribution">Private Distribution</option>
+                            <option value="Government Distribution">Government Distribution</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="newDiscomStatus">Status</label>
+                        <select id="newDiscomStatus">
+                            <option value="Active">Active</option>
+                            <option value="Pending">Pending Verification</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <button type="submit" class="admin-btn">
+                            Save DISCOM
+                        </button>
+
+                        <button type="button" class="admin-btn secondary" id="cancelDiscom">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             TARIFF MANAGEMENT
+        ========================================== -->
+        <section class="admin-section" id="tariffs">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Electricity Tariff Management</h2>
+                    <p>Manage approved tariffs with effective dates and sources.</p>
+                </div>
+
+                <button class="admin-btn" id="addTariffButton">
+                    + Add Tariff
+                </button>
+            </div>
+
+
+            <div class="admin-notice">
+                Only tariffs verified against the current official State
+                Electricity Regulatory Commission orders and DISCOM schedules
+                should be published. Demo rates must never be treated as
+                official rates.
+            </div>
+
+
+            <div class="admin-card">
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>DISCOM</th>
+                                <th>Category</th>
+                                <th>Connection</th>
+                                <th>Effective From</th>
+                                <th>Approval</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tariffTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-card" id="tariffFormCard" hidden>
+
+                <h3>Configure Tariff Record</h3>
+
+                <form id="tariffForm" class="admin-form-grid">
+
+                    <div class="admin-form-group">
+                        <label for="tariffState">State / UT</label>
+                        <select id="tariffState" required></select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffDiscom">DISCOM</label>
+                        <input id="tariffDiscom" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffCategory">Consumer Category</label>
+                        <select id="tariffCategory" required></select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffConnection">Connection Type</label>
+                        <select id="tariffConnection" required>
+                            <option value="LT">LT</option>
+                            <option value="HT">HT</option>
+                            <option value="EHT">EHT</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffBillingCycle">Billing Cycle</label>
+                        <select id="tariffBillingCycle">
+                            <option value="MONTHLY">Monthly</option>
+                            <option value="BIMONTHLY">Bi-monthly</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffEffectiveFrom">Effective From</label>
+                        <input type="date" id="tariffEffectiveFrom" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffEffectiveTo">Effective To</label>
+                        <input type="date" id="tariffEffectiveTo">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffSource">Official Tariff Order URL</label>
+                        <input type="url" id="tariffSource" placeholder="https://..." required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffApproval">Approval Status</label>
+                        <select id="tariffApproval">
+                            <option value="Pending">Pending Review</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffFixedCharge">Fixed Charge (₹)</label>
+                        <input type="number" id="tariffFixedCharge" min="0" step="0.01" value="0">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="tariffDuty">Electricity Duty (%)</label>
+                        <input type="number" id="tariffDuty" min="0" step="0.01" value="0">
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label for="tariffSlabs">Progressive Slabs (JSON)</label>
+                        <textarea
+                            id="tariffSlabs"
+                            rows="5"
+                            placeholder='[{"limit":50,"rate":2.90},{"limit":200,"rate":4.70}]'
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <button type="submit" class="admin-btn">
+                            Save Tariff
+                        </button>
+
+                        <button type="button" class="admin-btn secondary" id="cancelTariff">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             CONSUMER CATEGORIES
+        ========================================== -->
+        <section class="admin-section" id="categories">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Consumer Categories</h2>
+                    <p>Configure applicable consumer classifications.</p>
+                </div>
+            </div>
+
+
+            <div class="admin-card">
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Code</th>
+                                <th>Example Connection</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="admin-notice">
+                Consumer categories and their eligibility differ by DISCOM.
+                Do not apply one state's category rules to another state's tariff.
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             API INTEGRATIONS
+        ========================================== -->
+        <section class="admin-section" id="integrations">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>API Integrations</h2>
+                    <p>Manage external electricity and payment services.</p>
+                </div>
+            </div>
+
+
+            <div class="integration-grid">
+
+                <div class="integration-card">
+                    <h4>BBPS Bill Fetch</h4>
+
+                    <p>
+                        Connect an authorised BBPS-enabled biller integration
+                        for current bill retrieval and bill-payment processing.
+                    </p>
+
+                    <span class="admin-badge badge-inactive">
+                        Not Connected
+                    </span>
+                </div>
+
+
+                <div class="integration-card">
+                    <h4>Razorpay Payment Gateway</h4>
+
+                    <p>
+                        Create payment orders, verify signatures, process
+                        webhooks and reconcile payment status.
+                    </p>
+
+                    <span class="admin-badge badge-inactive">
+                        Not Connected
+                    </span>
+                </div>
+
+
+                <div class="integration-card">
+                    <h4>Electricity Tariff Data</h4>
+
+                    <p>
+                        Manage official regulatory tariff schedules,
+                        versions and verification records.
+                    </p>
+
+                    <span class="admin-badge badge-pending">
+                        Manual Configuration
+                    </span>
+                </div>
+
+
+                <div class="integration-card">
+                    <h4>Email / SMS Notifications</h4>
+
+                    <p>
+                        Configure transaction notifications and payment
+                        confirmation messages.
+                    </p>
+
+                    <span class="admin-badge badge-inactive">
+                        Not Connected
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="admin-card" style="margin-top:20px;">
+
+                <h3>Integration Configuration</h3>
+
+                <div class="admin-notice">
+                    Never store API secrets in frontend JavaScript or HTML.
+                    Configure credentials on the backend using environment
+                    variables or a secure secrets manager.
+                </div>
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-form-group">
+                        <label>BBPS API Base URL</label>
+                        <input type="url" placeholder="Configured securely on backend" disabled>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Razorpay Key ID</label>
+                        <input type="text" placeholder="Public key ID configured on backend" disabled>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <button class="admin-btn secondary" type="button" disabled>
+                            Configure via Backend
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             PAYMENT SETTINGS
+        ========================================== -->
+        <section class="admin-section" id="payments">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Payment Settings</h2>
+                    <p>Configure payment policies and gateway options.</p>
+                </div>
+            </div>
+
+
+            <div class="admin-card">
+
+                <h3>Payment Gateway</h3>
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-form-group">
+                        <label>Primary Gateway</label>
+                        <select id="paymentGateway">
+                            <option value="razorpay">Razorpay</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Payment Environment</label>
+                        <select id="paymentEnvironment">
+                            <option value="test">Test / Sandbox</option>
+                            <option value="live">Live</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Payment Currency</label>
+                        <input value="INR - Indian Rupee" disabled>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Payment Status</label>
+                        <input value="Backend Integration Required" disabled>
+                    </div>
+
+                </div>
+
+                <div style="margin-top:20px;">
+                    <button class="admin-btn" id="savePaymentSettings">
+                        Save Demo Settings
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <h3>Payment Security Rules</h3>
+
+                <ul style="padding-left:20px; line-height:2; color:#aebfd3;">
+                    <li>Create payment orders only on the backend.</li>
+                    <li>Verify payment signatures on the backend.</li>
+                    <li>Validate payment webhooks.</li>
+                    <li>Use idempotency to prevent duplicate processing.</li>
+                    <li>Reconcile payment status with the biller.</li>
+                    <li>Generate receipts only after verified payment success.</li>
+                    <li>Never store card details or UPI PINs.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             SYSTEM SETTINGS
+        ========================================== -->
+        <section class="admin-section" id="system">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>System Settings</h2>
+                    <p>Platform configuration and operational controls.</p>
+                </div>
+            </div>
+
+
+            <div class="admin-card">
+
+                <h3>Platform Configuration</h3>
+
+                <div class="admin-form-grid">
+
+                    <div class="admin-form-group">
+                        <label>Platform Name</label>
+                        <input value="PowerBill India" id="platformName">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Default Currency</label>
+                        <input value="INR" disabled>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Default Meter Rent (₹)</label>
+                        <input type="number" id="defaultMeterRent" value="20" min="0">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Additional Custom Charge (₹)</label>
+                        <input type="number" id="defaultAdditionalCharge" value="100" min="0">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Custom Fixed Charge (%)</label>
+                        <input type="number" id="defaultCustomPercentage" value="5" min="0" max="100">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Default Language</label>
+                        <select id="defaultLanguage">
+                            <option value="en">English</option>
+                            <option value="or">Odia</option>
+                            <option value="hi">Hindi</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="admin-notice" style="margin-top:20px;">
+                    Meter rent ₹20, additional charge ₹100 and custom fixed
+                    charge 5% are configurable user-defined defaults.
+                    They are not official charges applicable to every DISCOM.
+                </div>
+
+                <button class="admin-btn" id="saveSystemSettings">
+                    Save Demo Configuration
+                </button>
+
+            </div>
+
+
+            <div class="admin-card">
+
+                <h3>Administrative Access</h3>
+
+                <p style="color:#aebfd3; line-height:1.7;">
+                    Production access must be controlled through authenticated
+                    accounts, role-based permissions and server-side
+                    authorisation. Hiding dashboard sections in JavaScript
+                    does not provide security.
+                </p>
+
+                <div class="admin-table-wrapper" style="margin-top:15px;">
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Permissions</th>
+                                <th>Access</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Super Admin</td>
+                                <td>All platform modules</td>
+                                <td><span class="admin-badge badge-active">Full</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Tariff Manager</td>
+                                <td>Tariff configuration and approval workflow</td>
+                                <td><span class="admin-badge badge-active">Limited</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Payment Manager</td>
+                                <td>Payment monitoring and reconciliation</td>
+                                <td><span class="admin-badge badge-active">Limited</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Support Executive</td>
+                                <td>Authorised consumer support functions</td>
+                                <td><span class="admin-badge badge-active">Limited</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+            © <span id="adminCurrentYear"></span> PowerBill India |
+            Administration Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

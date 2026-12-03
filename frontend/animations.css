@@ -1,0 +1,1070 @@
+
+/* =========================================================
+   POWERBILL INDIA
+   ADVANCED ANIMATIONS STYLESHEET
+
+   File: frontend/css/animations.css
+
+   Theme:
+   Futuristic Electricity | Neon Cyan | Dark Technology
+
+   Effects:
+   1. Animated circuit background
+   2. Electricity pulses
+   3. Neon glow
+   4. Floating electrical particles
+   5. Card hover animations
+   6. Button effects
+   7. Loading animations
+   8. Dashboard transitions
+   9. Progress indicators
+   10. Accessibility support
+========================================================= */
+
+
+/* =========================================================
+   1. ROOT ANIMATION VARIABLES
+========================================================= */
+
+:root {
+    --electric-cyan: #00d9ff;
+    --electric-blue: #087bff;
+    --electric-green: #00e5a0;
+    --electric-gold: #ffc857;
+
+    --glow-cyan:
+        0 0 8px rgba(0, 217, 255, .5),
+        0 0 20px rgba(0, 217, 255, .25);
+
+    --glow-blue:
+        0 0 8px rgba(8, 123, 255, .5),
+        0 0 20px rgba(8, 123, 255, .25);
+
+    --animation-fast: .2s ease;
+    --animation-medium: .4s ease;
+    --animation-slow: .8s ease;
+}
+
+
+/* =========================================================
+   2. PAGE LOAD ANIMATION
+========================================================= */
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: pageEntrance .65s ease both;
+}
+
+.page-content {
+    animation: pageEntrance .7s ease both;
+}
+
+
+/* =========================================================
+   3. ANIMATED ELECTRICITY BACKGROUND
+========================================================= */
+
+.electric-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .65;
+}
+
+.electric-background::before,
+.electric-background::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background-image:
+        linear-gradient(
+            90deg,
+            transparent 49.8%,
+            rgba(0, 217, 255, .12) 50%,
+            transparent 50.2%
+        ),
+        linear-gradient(
+            0deg,
+            transparent 49.8%,
+            rgba(0, 217, 255, .09) 50%,
+            transparent 50.2%
+        );
+
+    background-size: 85px 85px;
+
+    animation: circuitMovement 35s linear infinite;
+}
+
+.electric-background::after {
+    opacity: .4;
+    transform: rotate(45deg);
+    animation-duration: 50s;
+    animation-direction: reverse;
+}
+
+@keyframes circuitMovement {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(85px, 85px, 0);
+    }
+}
+
+
+/* =========================================================
+   4. CIRCUIT BOARD LINES
+========================================================= */
+
+.circuit-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.circuit-line {
+    position: absolute;
+    background: rgba(0, 217, 255, .12);
+}
+
+.circuit-line.horizontal {
+    height: 1px;
+    width: 100%;
+}
+
+.circuit-line.vertical {
+    width: 1px;
+    height: 100%;
+}
+
+.circuit-line::after {
+    content: "";
+    position: absolute;
+    background: var(--electric-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.circuit-line.horizontal::after {
+    height: 2px;
+    width: 70px;
+    left: -70px;
+    top: -1px;
+    animation: horizontalElectricity 5s linear infinite;
+}
+
+.circuit-line.vertical::after {
+    height: 70px;
+    width: 2px;
+    top: -70px;
+    left: -1px;
+    animation: verticalElectricity 6s linear infinite;
+}
+
+@keyframes horizontalElectricity {
+    0% {
+        left: -70px;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes verticalElectricity {
+    0% {
+        top: -70px;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   5. ELECTRICITY PULSE
+========================================================= */
+
+.electric-pulse {
+    position: relative;
+    overflow: hidden;
+}
+
+.electric-pulse::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, .18),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    animation: electricSweep 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes electricSweep {
+    0% {
+        left: -120%;
+    }
+
+    45%,
+    100% {
+        left: 150%;
+    }
+}
+
+
+/* =========================================================
+   6. NEON GLOW EFFECTS
+========================================================= */
+
+.neon-text {
+    color: var(--electric-cyan);
+    text-shadow:
+        0 0 5px rgba(0, 217, 255, .7),
+        0 0 15px rgba(0, 217, 255, .35);
+}
+
+.neon-border {
+    border: 1px solid rgba(0, 217, 255, .45);
+
+    box-shadow:
+        0 0 8px rgba(0, 217, 255, .15),
+        inset 0 0 8px rgba(0, 217, 255, .05);
+
+    transition:
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.neon-border:hover {
+    border-color: var(--electric-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.glow-animation {
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(0, 217, 255, .12);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(0, 217, 255, .32);
+    }
+}
+
+
+/* =========================================================
+   7. FLOATING PARTICLES
+========================================================= */
+
+.floating-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--electric-cyan);
+
+    box-shadow: var(--glow-cyan);
+
+    opacity: .7;
+    pointer-events: none;
+
+    animation: particleFloat 8s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(30px) scale(.7);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: .8;
+    }
+
+    75% {
+        opacity: .6;
+    }
+
+    100% {
+        transform: translateY(-130px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   8. FLOATING ICONS
+========================================================= */
+
+.floating-icon {
+    animation: floatingIcon 4s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(2n) {
+    animation-delay: .8s;
+}
+
+.floating-icon:nth-child(3n) {
+    animation-delay: 1.5s;
+}
+
+@keyframes floatingIcon {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(4deg);
+    }
+}
+
+
+/* =========================================================
+   9. HERO ANIMATIONS
+========================================================= */
+
+.hero-title {
+    animation: heroTitleEntrance .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.hero-description {
+    animation: heroDescriptionEntrance 1.1s ease both;
+}
+
+.hero-actions {
+    animation: heroDescriptionEntrance 1.3s ease both;
+}
+
+@keyframes heroTitleEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes heroDescriptionEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   10. CARD HOVER ANIMATION
+========================================================= */
+
+.card,
+.feature-card,
+.dashboard-card,
+.stat-card,
+.calculator-card,
+.payment-card {
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.card:hover,
+.feature-card:hover,
+.dashboard-card:hover,
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 217, 255, .4);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .2),
+        0 0 15px rgba(0, 217, 255, .08);
+}
+
+
+/* =========================================================
+   11. BUTTON ANIMATIONS
+========================================================= */
+
+.btn,
+.primary-btn,
+.payment-btn,
+.admin-btn {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        filter .25s ease;
+}
+
+.btn:hover,
+.primary-btn:hover,
+.payment-btn:hover,
+.admin-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn:active,
+.primary-btn:active,
+.payment-btn:active,
+.admin-btn:active {
+    transform: scale(.97);
+}
+
+.btn::after,
+.primary-btn::after,
+.payment-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, .25),
+        transparent 70%
+    );
+
+    transform: translateX(-120%);
+    transition: transform .6s ease;
+
+    pointer-events: none;
+}
+
+.btn:hover::after,
+.primary-btn:hover::after,
+.payment-btn:hover::after {
+    transform: translateX(120%);
+}
+
+
+/* =========================================================
+   12. LOADING SPINNER
+========================================================= */
+
+.loading-spinner {
+    width: 38px;
+    height: 38px;
+
+    border: 3px solid rgba(0, 217, 255, .15);
+    border-top-color: var(--electric-cyan);
+
+    border-radius: 50%;
+
+    animation: spinnerRotation .8s linear infinite;
+}
+
+@keyframes spinnerRotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   13. LOADING DOTS
+========================================================= */
+
+.loading-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.loading-dots span {
+    width: 6px;
+    height: 6px;
+    background: var(--electric-cyan);
+    border-radius: 50%;
+
+    animation: loadingDot 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes loadingDot {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: .4;
+    }
+
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   14. PROGRESS BAR
+========================================================= */
+
+.progress-track {
+    height: 7px;
+    width: 100%;
+
+    background: rgba(255, 255, 255, .08);
+    border-radius: 50px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--electric-blue),
+        var(--electric-cyan)
+    );
+
+    border-radius: inherit;
+
+    box-shadow: 0 0 10px rgba(0, 217, 255, .35);
+
+    transition: width .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* =========================================================
+   15. BILL RESULT ANIMATION
+========================================================= */
+
+.bill-result,
+.result-panel {
+    animation: resultAppear .5s ease both;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   16. BILL AMOUNT COUNTING VISUAL
+========================================================= */
+
+.bill-amount,
+.total-amount {
+    color: var(--electric-cyan);
+    text-shadow: 0 0 12px rgba(0, 217, 255, .2);
+    animation: amountGlow 2s ease-in-out infinite;
+}
+
+@keyframes amountGlow {
+    0%,
+    100% {
+        text-shadow: 0 0 5px rgba(0, 217, 255, .15);
+    }
+
+    50% {
+        text-shadow: 0 0 16px rgba(0, 217, 255, .45);
+    }
+}
+
+
+/* =========================================================
+   17. SUCCESS ANIMATION
+========================================================= */
+
+.success-icon {
+    animation: successPop .5s cubic-bezier(.2, 1.5, .5, 1) both;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   18. WARNING SHAKE
+========================================================= */
+
+.input-error {
+    animation: inputShake .35s ease;
+    border-color: #ff6578 !important;
+}
+
+@keyframes inputShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+
+/* =========================================================
+   19. ADMIN DASHBOARD ANIMATIONS
+========================================================= */
+
+.admin-section.active {
+    animation: adminSectionEntrance .3s ease both;
+}
+
+.admin-stat {
+    animation: statCardEntrance .5s ease both;
+}
+
+.admin-stat:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.admin-stat:nth-child(3) {
+    animation-delay: .16s;
+}
+
+.admin-stat:nth-child(4) {
+    animation-delay: .24s;
+}
+
+@keyframes adminSectionEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes statCardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   20. NAVIGATION HOVER
+========================================================= */
+
+.navbar nav a {
+    position: relative;
+    transition: color .25s ease;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--electric-cyan);
+
+    transition: width .3s ease;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   21. BADGE PULSE
+========================================================= */
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.live-indicator::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+
+    background: var(--electric-green);
+    border-radius: 50%;
+
+    animation: livePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 160, .6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(0, 229, 160, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 160, 0);
+    }
+}
+
+
+/* =========================================================
+   22. TOAST NOTIFICATIONS
+========================================================= */
+
+.toast {
+    animation: toastEntrance .35s ease both;
+}
+
+.toast.hide {
+    animation: toastExit .3s ease both;
+}
+
+@keyframes toastEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastExit {
+    to {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+}
+
+
+/* =========================================================
+   23. MODAL ANIMATIONS
+========================================================= */
+
+.modal-overlay {
+    animation: overlayFade .25s ease both;
+}
+
+.modal-content {
+    animation: modalEntrance .35s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes overlayFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   24. IMAGE AND ICON HOVER
+========================================================= */
+
+.icon-hover {
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+}
+
+.icon-hover:hover {
+    transform: scale(1.12) rotate(5deg);
+    filter: drop-shadow(0 0 7px rgba(0, 217, 255, .55));
+}
+
+
+/* =========================================================
+   25. ELECTRIC BORDER ANIMATION
+========================================================= */
+
+.animated-border {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.animated-border::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        var(--electric-cyan),
+        transparent 35%
+    );
+
+    animation: borderRotation 5s linear infinite;
+    z-index: -2;
+}
+
+.animated-border::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+
+    background: #111f34;
+    border-radius: inherit;
+
+    z-index: -1;
+}
+
+@keyframes borderRotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   26. SKELETON LOADING
+========================================================= */
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, .06);
+    border-radius: 7px;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    transform: translateX(-100%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .09),
+        transparent
+    );
+
+    animation: skeletonLoading 1.5s infinite;
+}
+
+@keyframes skeletonLoading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* =========================================================
+   27. INTERACTIVE FORM FOCUS
+========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--electric-cyan);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 217, 255, .08),
+        0 0 12px rgba(0, 217, 255, .08);
+}
+
+
+/* =========================================================
+   28. SCROLLBAR STYLING
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #081323;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1b526b;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--electric-cyan);
+}
+
+
+/* =========================================================
+   29. MOBILE ANIMATION OPTIMIZATION
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .electric-background::before,
+    .electric-background::after {
+        animation-duration: 60s;
+        opacity: .3;
+    }
+
+    .floating-particle {
+        opacity: .35;
+    }
+
+    .card:hover,
+    .feature-card:hover,
+    .dashboard-card:hover,
+    .stat-card:hover {
+        transform: none;
+    }
+
+    .electric-pulse::after {
+        animation-duration: 7s;
+    }
+
+}
+
+
+/* =========================================================
+   30. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* =========================================================
+   END OF ANIMATIONS.CSS
+========================================================= */
